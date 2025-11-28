@@ -34,6 +34,8 @@ public class BasicConfiguration {
                                 .permitAll()
                                 .requestMatchers(HttpMethod.POST, "/rest/v1")
                                 .permitAll()
+                                .requestMatchers(HttpMethod.POST,"/restf")
+                                .permitAll()
                                 .anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults())
                 .formLogin(form -> form.loginPage("/login").permitAll())
@@ -54,3 +56,4 @@ public class BasicConfiguration {
         return provider;
     }
 }
+

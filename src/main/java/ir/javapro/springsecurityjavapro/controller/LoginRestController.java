@@ -4,6 +4,7 @@ package ir.javapro.springsecurityjavapro.controller;
 import ir.javapro.springsecurityjavapro.dto.UserRestLoginRequest;
 import ir.javapro.springsecurityjavapro.dto.UserRestLoginResponse;
 import ir.javapro.springsecurityjavapro.service.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -23,7 +24,7 @@ public class LoginRestController {
     private final AuthenticationManager authenticationManager;
 
     @PostMapping
-    public ResponseEntity<UserRestLoginResponse> login(@RequestBody UserRestLoginRequest userRestLoginRequest){
+    public ResponseEntity<UserRestLoginResponse> login(@RequestBody @Valid UserRestLoginRequest userRestLoginRequest){
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(userRestLoginRequest.getUsername(), userRestLoginRequest.getPassword())
         );

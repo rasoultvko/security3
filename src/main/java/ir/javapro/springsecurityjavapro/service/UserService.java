@@ -62,4 +62,8 @@ public class UserService implements UserDetailsService {
                 .build();
         tokenRepository.save(saveToken);
     }
+
+    public boolean existByUsername(String username) {
+        return userRepository.existsByUsername(username);
+    }
 }
